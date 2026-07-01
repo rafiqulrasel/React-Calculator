@@ -1,0 +1,255 @@
+/* AuraCalc CSS Design Tokens & Base Layout */
+
+:root {
+  /* Common variables */
+  --font-sans: 'Outfit', 'Inter', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+  
+  /* Aurora Theme (Default Cosmic Dark) */
+  --theme-bg: radial-gradient(circle at 50% 50%, #150f30 0%, #090615 100%);
+  --panel-bg: rgba(22, 16, 45, 0.45);
+  --panel-border: rgba(170, 59, 255, 0.2);
+  --panel-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+  --glass-glow: rgba(170, 59, 255, 0.15);
+  
+  --text-primary: #f1ecf9;
+  --text-secondary: #a79cb8;
+  --text-muted: #6e6480;
+  
+  --btn-num-bg: rgba(255, 255, 255, 0.04);
+  --btn-num-hover: rgba(255, 255, 255, 0.08);
+  --btn-num-text: #f1ecf9;
+  
+  --btn-op-bg: rgba(255, 149, 0, 0.12);
+  --btn-op-hover: rgba(255, 149, 0, 0.22);
+  --btn-op-text: #ff9f0a;
+  
+  --btn-spec-bg: rgba(0, 199, 190, 0.1);
+  --btn-spec-hover: rgba(0, 199, 190, 0.2);
+  --btn-spec-text: #30d158; /* Green */
+  
+  --btn-clear-bg: rgba(255, 69, 58, 0.1);
+  --btn-clear-hover: rgba(255, 69, 58, 0.2);
+  --btn-clear-text: #ff453a;
+  
+  --btn-equal-bg: linear-gradient(135deg, #aa3bff 0%, #6100ff 100%);
+  --btn-equal-hover: linear-gradient(135deg, #c065ff 0%, #7624ff 100%);
+  --btn-equal-text: #ffffff;
+  
+  --btn-equal-shadow: 0 8px 24px rgba(170, 59, 255, 0.35);
+  --accent-color: #aa3bff;
+}
+
+/* Light / Minimal Theme Overrides */
+[data-theme="minimal"] {
+  --theme-bg: radial-gradient(circle at 50% 50%, #f7f9fb 0%, #e2e8f0 100%);
+  --panel-bg: rgba(255, 255, 255, 0.8);
+  --panel-border: rgba(0, 0, 0, 0.08);
+  --panel-shadow: 0 20px 40px rgba(15, 23, 42, 0.08);
+  --glass-glow: rgba(0, 0, 0, 0.02);
+  
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --text-muted: #94a3b8;
+  
+  --btn-num-bg: rgba(15, 23, 42, 0.04);
+  --btn-num-hover: rgba(15, 23, 42, 0.08);
+  --btn-num-text: #0f172a;
+  
+  --btn-op-bg: rgba(109, 40, 217, 0.06);
+  --btn-op-hover: rgba(109, 40, 217, 0.12);
+  --btn-op-text: #6d28d9;
+  
+  --btn-spec-bg: rgba(13, 148, 136, 0.06);
+  --btn-spec-hover: rgba(13, 148, 136, 0.12);
+  --btn-spec-text: #0d9488;
+  
+  --btn-clear-bg: rgba(225, 29, 72, 0.06);
+  --btn-clear-hover: rgba(225, 29, 72, 0.12);
+  --btn-clear-text: #e11d48;
+  
+  --btn-equal-bg: linear-gradient(135deg, #4f46e5 0%, #3730a3 100%);
+  --btn-equal-hover: linear-gradient(135deg, #6366f1 0%, #4338ca 100%);
+  --btn-equal-text: #ffffff;
+  --btn-equal-shadow: 0 8px 24px rgba(79, 70, 229, 0.25);
+  --accent-color: #4f46e5;
+}
+
+/* Obsidian Gold Theme Overrides */
+[data-theme="obsidian"] {
+  --theme-bg: radial-gradient(circle at 50% 50%, #1e1e1e 0%, #0d0d0d 100%);
+  --panel-bg: rgba(25, 25, 25, 0.75);
+  --panel-border: rgba(212, 175, 55, 0.2);
+  --panel-shadow: 0 25px 60px rgba(0, 0, 0, 0.85);
+  --glass-glow: rgba(212, 175, 55, 0.05);
+  
+  --text-primary: #f3f4f6;
+  --text-secondary: #d1d5db;
+  --text-muted: #6b7280;
+  
+  --btn-num-bg: rgba(255, 255, 255, 0.03);
+  --btn-num-hover: rgba(255, 255, 255, 0.07);
+  --btn-num-text: #f3f4f6;
+  
+  --btn-op-bg: rgba(212, 175, 55, 0.08);
+  --btn-op-hover: rgba(212, 175, 55, 0.18);
+  --btn-op-text: #d4af37;
+  
+  --btn-spec-bg: rgba(156, 163, 175, 0.08);
+  --btn-spec-hover: rgba(156, 163, 175, 0.15);
+  --btn-spec-text: #9ca3af;
+  
+  --btn-clear-bg: rgba(239, 68, 68, 0.08);
+  --btn-clear-hover: rgba(239, 68, 68, 0.16);
+  --btn-clear-text: #ef4444;
+  
+  --btn-equal-bg: linear-gradient(135deg, #d4af37 0%, #aa8c2c 100%);
+  --btn-equal-hover: linear-gradient(135deg, #e5be3e 0%, #bc9b30 100%);
+  --btn-equal-text: #0d0d0d;
+  --btn-equal-shadow: 0 8px 24px rgba(212, 175, 55, 0.25);
+  --accent-color: #d4af37;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-sans);
+  background: var(--theme-bg);
+  min-height: 100vh;
+  color: var(--text-primary);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow-x: hidden;
+  transition: background 0.5s ease;
+}
+
+#root {
+  width: 100%;
+  max-width: 1200px;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* App Showcase Layout */
+.app-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  flex-grow: 1;
+  padding: 2.5rem 1.5rem 1.5rem;
+}
+
+.app-header {
+  text-align: center;
+  margin-bottom: 2rem;
+  z-index: 5;
+}
+
+.logo-group {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.logo-glow {
+  position: absolute;
+  inset: -10px;
+  background: var(--accent-color);
+  opacity: 0.25;
+  filter: blur(15px);
+  border-radius: 50%;
+  pointer-events: none;
+  transition: background 0.5s ease;
+}
+
+.logo-icon {
+  font-size: 1.8rem;
+  animation: shine 3s infinite ease-in-out;
+}
+
+.logo-title {
+  font-family: 'Outfit', sans-serif;
+  font-size: 2.2rem;
+  font-weight: 800;
+  letter-spacing: 2px;
+  color: var(--text-primary);
+  text-shadow: 0 2px 10px rgba(0,0,0,0.2);
+}
+
+.logo-title span {
+  color: var(--accent-color);
+  transition: color 0.5s ease;
+}
+
+.subtitle {
+  font-size: 0.95rem;
+  color: var(--text-secondary);
+  font-weight: 400;
+  letter-spacing: 0.5px;
+}
+
+.app-main {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  flex-grow: 1;
+  padding: 1rem 0;
+}
+
+.app-footer {
+  text-align: center;
+  margin-top: 2rem;
+  width: 100%;
+}
+
+.footer-links {
+  display: flex;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-bottom: 0.5rem;
+}
+
+.badge {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 0.2rem 0.6rem;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+  font-family: var(--font-mono);
+}
+
+.footer-text {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+@keyframes shine {
+  0%, 100% { transform: scale(1) rotate(0deg); opacity: 0.8; }
+  50% { transform: scale(1.15) rotate(15deg); opacity: 1; }
+}
+
+@media (max-width: 480px) {
+  .app-container {
+    padding: 1.5rem 1rem 1rem;
+  }
+  .logo-title {
+    font-size: 1.8rem;
+  }
+  .subtitle {
+    font-size: 0.85rem;
+  }
+}
