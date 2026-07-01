@@ -1,75 +1,70 @@
-# React + TypeScript + Vite
+# AuraCalc — Premium Glassmorphic Calculator
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+AuraCalc is a feature-rich, high-performance, and visually stunning web calculator application. Built on **React 19**, **Vite 8**, and **TypeScript 6**, it leverages modern web design best practices (glassmorphic panels, mesh gradient backdrops, and fluent micro-animations) to deliver an outstanding user experience.
 
-Currently, two official plugins are available:
+![AuraCalc Interface](public/screencapture.png)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## ✨ Key Features
 
-## React Compiler
+- **Full Mathematical Logic Engine**: Supports addition, subtraction, multiplication, division, decimal input, percentage, and chain operations. Prevents typical floating-point precision bugs (e.g. `0.1 + 0.2 = 0.3`).
+- **Tactile Click Sound Effects**: Synthesizes clean mechanical audio clicks on keypress using the native browser Web Audio API (toggleable).
+- **Persistent Calculation History Log**: Stores your formulas and results in `localStorage`. Access them via a sliding side drawer panel and click past entries to reload them into the calculator.
+- **Direct Memory Modifiers**: Rapidly adjust your current input by `+1` or `-1` using dedicated modifier keys.
+- **Keyboard Support**: Fully accessible through your physical keyboard. Enter digits, standard operators, backspace, decimals, and evaluation with active feedback states mapped directly on the virtual keys.
+- **Custom Aesthetic Themes**:
+  - **Aurora Theme (Default)**: Deep midnight cosmic background with glowing indigo and neon violet accents.
+  - **Obsidian Theme**: Sleek, luxurious charcoal dark mode featuring premium gold text and highlights.
+  - **Minimalist Theme**: A clean, light-mode layout using subtle slate shadows and high contrast typography.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+---
 
-## Expanding the ESLint configuration
+## 🎹 Keyboard Control Maps
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+| Physical Key | Calculator Action |
+|:---|:---|
+| `0` - `9` | Digits |
+| `.` | Decimal Point |
+| `+` | Addition |
+| `-` | Subtraction |
+| `*` | Multiplication |
+| `/` | Division |
+| `Enter` or `=` | Evaluate expression |
+| `Backspace` | Backspace (delete last character) |
+| `Escape` | Clear input / All Clear |
+| `%` | Percentage |
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+---
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+## 🛠️ Setup & Installation
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+Follow these quick commands to spin up AuraCalc on your local environment:
 
+### Prerequisites
+Make sure you have [Node.js](https://nodejs.org/) installed.
+
+### 1. Install Dependencies
+```bash
+npm install
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
-
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+### 2. Run Development Server
+```bash
+npm run dev
 ```
+Open [http://localhost:5173](http://localhost:5173) in your browser to experience AuraCalc.
+
+### 3. Production Build
+Compile and bundle a production release using:
+```bash
+npm run build
+```
+
+---
+
+## 📐 Technologies Used
+
+- **Framework**: React 19
+- **Bundler**: Vite 8
+- **Language**: TypeScript 6
+- **Styling**: Vanilla CSS3
+- **Icons**: Lucide React
